@@ -104,10 +104,10 @@ to update a project too.
 ## Add optional libraries to an app
 
 Sessions and data storage are installed per application. Updating Homebrew does
-not add them to existing projects. Follow the guides for alpha.4:
+not add them to existing projects. Follow the guides for alpha.5:
 
-- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.4/docs/sessions.md#1-install-the-libraries-in-your-app)
-- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.4/docs/data-contract.md#install-independently)
+- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.5/docs/sessions.md#1-install-the-libraries-in-your-app)
+- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.5/docs/data-contract.md#install-independently)
 
 Both explain which files to edit, how to build, and how to configure the libraries.
 
