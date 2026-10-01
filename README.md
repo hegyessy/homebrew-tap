@@ -44,6 +44,52 @@ The first run downloads your app's libraries. Open http://127.0.0.1:4000/
 when the terminal prints the startup URL. Keep the terminal open while using
 the app. Type `q().` (including the final full stop) to stop it.
 
+## 5. Stop the server
+
+Go back to the terminal where `zev server` is running. At the Erlang prompt
+(such as `1>`), type this and press Enter:
+
+```erlang
+q().
+```
+
+Include the final full stop. The server stops and your normal terminal prompt
+returns. You can now run commands such as `zev test` or close the terminal.
+To start the app again, run `zev server --port 4000` from the project folder.
+
+## 6. Find your way around the project
+
+Open the **whole project folder** in your editor. Everyday development includes
+Erlang code in `src/`, HTML templates in `priv/views/`, and styles and browser
+JavaScript in `priv/static/`.
+
+```text
+fieldnotes/
+  src/                 Erlang code: routes, page handlers, and app logic
+  priv/
+    views/             HTML templates
+      layouts/         Shared page HTML, such as the header and footer
+    static/            CSS, browser JavaScript, images, and fonts
+  test/                Automated checks for your app
+  bin/zev              This project's copy of the Ze'ev command
+  rebar.config         Library versions and build settings
+  rebar.lock           Exact downloaded versions; keep this in Git
+  .zev                 Project name used by Ze'ev
+  _build/              Downloaded libraries and built files; leave these alone
+```
+
+For example, to change the welcome page:
+
+- Edit `priv/views/home.mustache` for its HTML.
+- Edit `priv/static/site.css` for its appearance.
+- Edit `src/fieldnotes_home_page.erl` for the data sent to the template.
+- Edit `test/fieldnotes_home_page_tests.erl` for checks of its behavior.
+
+`priv` is Erlang's conventional folder for supporting files. Files in
+`priv/static/` are served to the browser; templates in `priv/views/` are used
+by the server to produce HTML. You can add JavaScript, image, and font files
+to `priv/static/` as you need them.
+
 ## Update the command
 
 ```sh
