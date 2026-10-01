@@ -3,9 +3,9 @@ class Zev < Formula
   homepage "https://github.com/hegyessy/zev"
   url "ssh://git@github.com/hegyessy/zev.git",
       using: :git,
-      tag: "v0.1.0-alpha.2",
-      revision: "363fa20fcc3350548f437704d4c04d102b1fc9ee"
-  version "0.1.0-alpha.2"
+      tag: "v0.1.0-alpha.3",
+      revision: "62f9d650591dd6d6256737953e7b47db4473ae20"
+  version "0.1.0-alpha.3"
 
   depends_on "erlang"
   depends_on "rebar3"
