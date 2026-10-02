@@ -3,9 +3,9 @@ class Zev < Formula
   homepage "https://github.com/hegyessy/zev"
   url "ssh://git@github.com/hegyessy/zev.git",
       using: :git,
-      tag: "v0.1.0-alpha.5",
-      revision: "9a29564357f5d1abfffffaed74f47ad15bf6ddb9"
-  version "0.1.0-alpha.5"
+      tag: "v0.1.0-alpha.6",
+      revision: "b563b1c73da2154d9997977beae94a393b7229c5"
+  version "0.1.0-alpha.6"
 
   depends_on "erlang"
   depends_on "rebar3"
@@ -23,6 +23,10 @@ class Zev < Formula
     assert_path_exists testpath/"brew_sample/priv/views/home.mustache"
     assert_path_exists testpath/"brew_sample/bin/zev"
     assert_match "v#{version}", (testpath/"brew_sample/rebar.config").read
+    assert_match '{vm_args, "config/vm.args"}', (testpath/"brew_sample/rebar.config").read
+    assert_match "-sname brew_sample@localhost", (testpath/"brew_sample/config/vm.args").read
+    assert_match "-kernel inet_dist_use_interface {127,0,0,1}",
+      (testpath/"brew_sample/config/vm.args").read
     refute_path_exists testpath/"brew_sample/vendor"
 
     # The global CLI must honor an app's own command, including its version.

@@ -71,6 +71,7 @@ fieldnotes/
       layouts/         Shared page HTML, such as the header and footer
     static/            CSS, browser JavaScript, images, and fonts
   test/                Automated checks for your app
+  config/vm.args       Stable localhost identity for the packaged release
   bin/zev              This project's copy of the Ze'ev command
   rebar.config         Library versions and build settings
   rebar.lock           Exact downloaded versions; keep this in Git
@@ -104,12 +105,18 @@ to update a project too.
 ## Add optional libraries to an app
 
 Sessions and data storage are installed per application. Updating Homebrew does
-not add them to existing projects. Follow the guides for alpha.5:
+not add them to existing projects. Follow the guides for alpha.6:
 
-- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.5/docs/sessions.md#1-install-the-libraries-in-your-app)
-- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.5/docs/data-contract.md#install-independently)
+- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/sessions.md#1-install-the-libraries-in-your-app)
+- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/data-contract.md#install-independently)
 
 Both explain which files to edit, how to build, and how to configure the libraries.
+
+Alpha.6 gives new packaged apps a stable localhost identity for ordinary release
+RPC and shutdown. Existing apps need the VM configuration described in the
+[release notes](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/releases/v0.1.0-alpha.6.md).
+Hostname-based Mnesia release stores require a fresh database for this alpha
+change; they are not automatically migrated.
 
 ## Remove the command
 
