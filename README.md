@@ -105,14 +105,19 @@ to update a project too.
 ## Add optional libraries to an app
 
 Sessions and data storage are installed per application. Updating Homebrew does
-not add them to existing projects. Follow the guides for alpha.6:
+not add them to existing projects. Follow the guides for alpha.7:
 
-- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/sessions.md#1-install-the-libraries-in-your-app)
-- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/data-contract.md#install-independently)
+- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.7/docs/sessions.md#1-install-the-libraries-in-your-app)
+- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.7/docs/data-contract.md#install-independently)
 
-Both explain which files to edit, how to build, and how to configure the libraries.
+These explain which files to edit, how to build, and how to configure the libraries.
+Alpha.7 also adds optional durable sessions, experimental SSE updates, route/template/model/resource
+generators, and explicit database maintenance commands. See the
+[alpha.7 release notes](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.7/docs/releases/v0.1.0-alpha.7.md).
+The [durable-session design](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.7/docs/design/durable-sessions.md)
+links to the installation guide. Memory remains the default session store.
 
-Alpha.6 gives new packaged apps a stable localhost identity for ordinary release
+Alpha.6 and later give new packaged apps a stable localhost identity for ordinary release
 RPC and shutdown. Existing apps need the VM configuration described in the
 [release notes](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/releases/v0.1.0-alpha.6.md).
 Hostname-based Mnesia release stores require a fresh database for this alpha
@@ -136,3 +141,7 @@ release tags must not be moved.
 For a release, update the formula's version, tag, and revision together. Verify
 with `brew install --build-from-source hegyessy/tap/zev` (or `brew reinstall`
 if already installed), followed by `brew test hegyessy/tap/zev`.
+
+Prepare formula updates as draft PRs until the matching immutable release tag
+exists. Resolve the revision from that tag, then validate installation before
+merging the formula update. Updating Homebrew does not upgrade existing apps.

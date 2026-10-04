@@ -2,10 +2,10 @@ class Zev < Formula
   desc "Plain Erlang web applications"
   homepage "https://github.com/hegyessy/zev"
   url "ssh://git@github.com/hegyessy/zev.git",
-      using: :git,
-      tag: "v0.1.0-alpha.6",
-      revision: "b563b1c73da2154d9997977beae94a393b7229c5"
-  version "0.1.0-alpha.6"
+      using:    :git,
+      tag:      "v0.1.0-alpha.7",
+      revision: "9d5c5570b1b2e8b014a7ef987c0a2dd465384d7a"
+  version "0.1.0-alpha.7"
 
   depends_on "erlang"
   depends_on "rebar3"
@@ -13,7 +13,7 @@ class Zev < Formula
   def install
     system "sh", "scripts/package_cli.sh", libexec
     (bin/"zev").write_env_script libexec/"bin/zev",
-      PATH: "#{Formula["erlang"].opt_bin}:#{Formula["rebar3"].opt_bin}:$PATH"
+      PATH: "#{formula_opt_bin("erlang")}:#{formula_opt_bin("rebar3")}:$PATH"
   end
 
   test do
