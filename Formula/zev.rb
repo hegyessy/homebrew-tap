@@ -4,7 +4,7 @@ class Zev < Formula
   url "ssh://git@github.com/hegyessy/zev.git",
       using:    :git,
       tag:      "v0.1.0-alpha.7",
-      revision: "9d5c5570b1b2e8b014a7ef987c0a2dd465384d7a"
+      revision: "e386af0dbdf059f649782fca001fe7782cf51533"
   version "0.1.0-alpha.7"
 
   depends_on "erlang"
