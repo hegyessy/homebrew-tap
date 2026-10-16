@@ -105,22 +105,22 @@ to update a project too.
 ## Add optional libraries to an app
 
 Sessions and data storage are installed per application. Updating Homebrew does
-not add them to existing projects. Follow the guides for 0.2.0:
+not add them to existing projects. Follow the guides for 0.3.0:
 
-- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.2.0/docs/sessions.md#1-install-the-libraries-in-your-app)
-- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.2.0/docs/data-contract.md#install-independently)
+- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.3.0/docs/sessions.md#1-install-the-libraries-in-your-app)
+- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.3.0/docs/data-contract.md#install-independently)
 
 These explain which files to edit, how to build, and how to configure the libraries.
 Alpha.8 adds optional Markdown, YAML front matter, published content collections,
 and explicit component inputs. Framework checkouts and Markdown require Erlang/OTP 28+.
 It also changes Mustache escaping: ordinary strings are escaped in all variable
 syntaxes, and only tagged rendered fragments bypass escaping. See the
-[0.2.0 release notes](https://github.com/hegyessy/zev/blob/v0.2.0/docs/releases/v0.2.0.md)
+[0.3.0 release notes](https://github.com/hegyessy/zev/blob/v0.3.0/docs/releases/v0.3.0.md)
 before upgrading an existing app.
 
 Optional durable sessions, experimental SSE updates, generators, and database
 maintenance remain available.
-The [durable-session design](https://github.com/hegyessy/zev/blob/v0.2.0/docs/design/durable-sessions.md)
+The [durable-session design](https://github.com/hegyessy/zev/blob/v0.3.0/docs/design/durable-sessions.md)
 links to the installation guide. Memory remains the default session store.
 
 Alpha.6 and later give new packaged apps a stable localhost identity for ordinary release
