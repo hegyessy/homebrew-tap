@@ -1,6 +1,13 @@
 # Ze'ev for Homebrew
 
-Install the `zev` command on macOS. Homebrew also installs Erlang and rebar3.
+Install the `zev` command on macOS. The Homebrew launcher uses Erlang/OTP 28 and rebar3.
+OTP 29 flags deprecated syntax in this release and can stop a generated
+app from compiling. To use the same runtime for direct `bin/zev` and
+`rebar3` commands, run this in the terminal where you work on the app.
+
+```sh
+export PATH="$(brew --prefix erlang@28)/bin:$PATH"
+```
 
 ## 1. Install Ze'ev
 

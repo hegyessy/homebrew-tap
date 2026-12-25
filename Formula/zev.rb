@@ -7,13 +7,13 @@ class Zev < Formula
       revision: "7b53ad230e1fbf0fe032a49c0e8350b28fa8004f"
   version "0.9.0"
 
-  depends_on "erlang"
+  depends_on "erlang@28"
   depends_on "rebar3"
 
   def install
     system "sh", "scripts/package_cli.sh", libexec
     (bin/"zev").write_env_script libexec/"bin/zev",
-      PATH: "#{formula_opt_bin("erlang")}:#{formula_opt_bin("rebar3")}:$PATH"
+      PATH: "#{formula_opt_bin("erlang@28")}:#{formula_opt_bin("rebar3")}:$PATH"
   end
 
   test do
