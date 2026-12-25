@@ -1,6 +1,13 @@
 # Ze'ev for Homebrew
 
-Install the `zev` command on macOS. Homebrew also installs Erlang and rebar3.
+Install the `zev` command on macOS. The Homebrew launcher uses Erlang/OTP 28 and rebar3.
+OTP 29 flags deprecated syntax in this release and can stop a generated
+app from compiling. To use the same runtime for direct `bin/zev` and
+`rebar3` commands, run this in the terminal where you work on the app.
+
+```sh
+export PATH="$(brew --prefix erlang@28)/bin:$PATH"
+```
 
 ## 1. Install Ze'ev
 
@@ -105,22 +112,22 @@ to update a project too.
 ## Add optional libraries to an app
 
 Sessions and data storage are installed per application. Updating Homebrew does
-not add them to existing projects. Follow the guides for 0.8.0:
+not add them to existing projects. Follow the guides for 0.9.0:
 
-- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.8.0/docs/sessions.md#1-install-the-libraries-in-your-app)
-- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.8.0/docs/data-contract.md#install-independently)
+- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.9.0/docs/sessions.md#1-install-the-libraries-in-your-app)
+- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.9.0/docs/data-contract.md#install-independently)
 
 These explain which files to edit, how to build, and how to configure the libraries.
 Alpha.8 adds optional Markdown, YAML front matter, published content collections,
 and explicit component inputs. Framework checkouts and Markdown require Erlang/OTP 28+.
 It also changes Mustache escaping: ordinary strings are escaped in all variable
 syntaxes, and only tagged rendered fragments bypass escaping. See the
-[0.8.0 release notes](https://github.com/hegyessy/zev/blob/v0.8.0/docs/releases/v0.8.0.md)
+[0.9.0 release notes](https://github.com/hegyessy/zev/blob/v0.9.0/docs/releases/v0.9.0.md)
 before upgrading an existing app.
 
 Optional durable sessions, experimental SSE updates, generators, and database
 maintenance remain available.
-The [durable-session design](https://github.com/hegyessy/zev/blob/v0.8.0/docs/design/durable-sessions.md)
+The [durable-session design](https://github.com/hegyessy/zev/blob/v0.9.0/docs/design/durable-sessions.md)
 links to the installation guide. Memory remains the default session store.
 
 Alpha.6 and later give new packaged apps a stable localhost identity for ordinary release
