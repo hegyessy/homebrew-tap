@@ -1,9 +1,9 @@
 # Ze'ev for Homebrew
 
 Install the `zev` command on macOS. The Homebrew launcher uses Erlang/OTP 28 and rebar3.
-OTP 29 flags deprecated syntax in this release and can stop a generated
-app from compiling. To use the same runtime for direct `bin/zev` and
-`rebar3` commands, run this in the terminal where you work on the app.
+Older project CLIs, including 0.9.0, can fail to compile on OTP 29 before
+they can upgrade themselves. Use OTP 28 for direct `bin/zev` and `rebar3`
+commands in those apps. Run this in the terminal where you work on the app.
 
 ```sh
 export PATH="$(brew --prefix erlang@28)/bin:$PATH"
@@ -105,36 +105,30 @@ brew update
 brew upgrade hegyessy/tap/zev
 ```
 
-Existing apps keep their chosen versions. Inside an app, the installed command
-uses that project's own CLI. See [upgrading an app](https://github.com/hegyessy/zev#upgrade-an-app)
-to update a project too.
+Run `zev --version` outside any app to see the installed version.
+Inside an app, the installed command uses that project's own CLI.
+
+Read the [0.10.0 release notes](https://github.com/hegyessy/zev/blob/v0.10.0/.release/notes.md)
+before upgrading an app. If you skipped a release, also check the [release history](https://hegyessy.github.io/zev-docs/docs/release-history/)
+for changes since your version.
+
+From a generated app folder, stop the server, commit your current files
+and run `bin/zev upgrade --dry-run`. Review the proposed versions. Run
+`bin/zev upgrade` to update the dependencies and run tests. See the
+[upgrade guide](https://hegyessy.github.io/zev-docs/docs/versioning/#development)
+for details.
 
 ## Add optional libraries to an app
 
-Sessions and data storage are installed per application. Updating Homebrew does
-not add them to existing projects. Follow the guides for 0.9.0:
+Preview each change in your app folder. Remove `--dry-run` to apply it.
 
-- [Sessions and form protection](https://github.com/hegyessy/zev/blob/v0.9.0/docs/sessions.md#1-install-the-libraries-in-your-app)
-- [Data and the Mnesia adapter](https://github.com/hegyessy/zev/blob/v0.9.0/docs/data-contract.md#install-independently)
+- `bin/zev add sessions --dry-run` sets up [sessions and form protection](https://hegyessy.github.io/zev-docs/docs/sessions/).
+- `bin/zev add data --dry-run` adds [SQLite storage](https://hegyessy.github.io/zev-docs/docs/state/).
 
-These explain which files to edit, how to build, and how to configure the libraries.
-Alpha.8 adds optional Markdown, YAML front matter, published content collections,
-and explicit component inputs. Framework checkouts and Markdown require Erlang/OTP 28+.
-It also changes Mustache escaping: ordinary strings are escaped in all variable
-syntaxes, and only tagged rendered fragments bypass escaping. See the
-[0.9.0 release notes](https://github.com/hegyessy/zev/blob/v0.9.0/docs/releases/v0.9.0.md)
-before upgrading an existing app.
-
-Optional durable sessions, experimental SSE updates, generators, and database
-maintenance remain available.
-The [durable-session design](https://github.com/hegyessy/zev/blob/v0.9.0/docs/design/durable-sessions.md)
-links to the installation guide. Memory remains the default session store.
-
-Alpha.6 and later give new packaged apps a stable localhost identity for ordinary release
-RPC and shutdown. Existing apps need the VM configuration described in the
-[release notes](https://github.com/hegyessy/zev/blob/v0.1.0-alpha.6/docs/releases/v0.1.0-alpha.6.md).
-Hostname-based Mnesia release stores require a fresh database for this alpha
-change; they are not automatically migrated.
+Run `bin/zev build` after setup. The guides explain how to protect routes
+and prepare your database. Sessions use memory by default. Follow
+[Durable sessions](https://hegyessy.github.io/zev-docs/docs/durable-sessions/)
+to keep sign-ins across restarts with Mnesia.
 
 ## Remove the command
 
