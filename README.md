@@ -108,7 +108,7 @@ brew upgrade hegyessy/tap/zev
 Run `zev --version` outside any app to see the installed version.
 Inside an app, the installed command uses that project's own CLI.
 
-Read the [0.10.0 release notes](https://github.com/hegyessy/zev/blob/v0.10.0/.release/notes.md)
+Read the [0.11.0 release notes](https://github.com/hegyessy/zev/blob/v0.11.0/.release/notes.md)
 before upgrading an app. If you skipped a release, also check the [release history](https://hegyessy.github.io/zev-docs/docs/release-history/)
 for changes since your version.
 
