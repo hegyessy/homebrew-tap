@@ -22,7 +22,7 @@ class Zev < Formula
     assert_path_exists testpath/"brew_sample/src/brew_sample.erl"
     assert_path_exists testpath/"brew_sample/priv/views/home.mustache"
     assert_path_exists testpath/"brew_sample/bin/zev"
-    assert_match "v#{version}", (testpath/"brew_sample/rebar.config").read
+    assert_match "{zev, \"~> #{version}\"}", (testpath/"brew_sample/rebar.config").read
     assert_match '{vm_args, "config/vm.args"}', (testpath/"brew_sample/rebar.config").read
     assert_match "-sname brew_sample@localhost", (testpath/"brew_sample/config/vm.args").read
     assert_match "-kernel inet_dist_use_interface {127,0,0,1}",
