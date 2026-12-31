@@ -1,11 +1,12 @@
 class Zev < Formula
   desc "Plain Erlang web applications"
   homepage "https://github.com/hegyessy/zev"
-  url "ssh://git@github.com/hegyessy/zev.git",
+  url "https://github.com/hegyessy/zev.git",
       using:    :git,
       tag:      "v0.11.0",
       revision: "c4004eee57401f9f7a68b5ecd941350cfa0809da"
   version "0.11.0"
+  license "BSD-3-Clause"
 
   depends_on "erlang@28"
   depends_on "rebar3"

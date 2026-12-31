@@ -12,15 +12,11 @@ export PATH="$(brew --prefix erlang@28)/bin:$PATH"
 ## 1. Install Ze'ev
 
 Install [Homebrew](https://brew.sh/) if you do not already have it.
-Your GitHub account needs access to both private repositories:
-`hegyessy/homebrew-tap` and `hegyessy/zev`.
-[Set up an SSH key for GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
-if needed.
 
 Run these commands in your terminal. The first is a one-time setup:
 
 ```sh
-brew tap hegyessy/tap git@github.com:hegyessy/homebrew-tap.git
+brew tap hegyessy/tap
 brew install hegyessy/tap/zev
 zev --version
 ```
@@ -141,7 +137,7 @@ Your projects remain on disk.
 
 ## Maintaining this package
 
-`Formula/zev.rb` fetches a tagged Ze'ev release over SSH and pins its exact Git
+`Formula/zev.rb` fetches a tagged Ze'ev release and pins its exact Git
 commit. It installs only the CLI source, templates, and launchers. Published
 release tags must not be moved.
 
